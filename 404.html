@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOS: cứu trợ khẩn cấp</title>
+<meta name="description" content="Bấm gọi 113, 114, 115 ngay, soạn tin cầu cứu kèm vị trí, còi và đèn báo. Mất mạng vẫn mở được.">
+<link rel="canonical" href="https://luuvantuan.com/sos/">
+<meta property="og:title" content="SOS: cứu trợ khẩn cấp">
+<meta property="og:description" content="Bấm gọi 113, 114, 115 ngay, soạn tin cầu cứu kèm vị trí, còi và đèn báo.">
+<meta property="og:url" content="https://luuvantuan.com/sos/">
+<meta property="og:image" content="https://sos.luuvantuan.com/chia-se.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://luuvantuan.com/favicon.svg">
+<noscript><meta http-equiv="refresh" content="0; url=https://luuvantuan.com/sos/"></noscript>
+<style>body{font:18px/1.5 Tahoma,Arial,sans-serif;margin:0;padding:20px;max-width:560px;background:#fff;color:#111}a{display:block;margin:10px 0;padding:16px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<h1>SOS · Cứu trợ khẩn cấp</h1>
+<a href="tel:114">114 · Cứu nạn, cứu hộ, cháy</a>
+<a href="tel:115">115 · Cấp cứu y tế</a>
+<a href="tel:113">113 · Công an, cấp cứu</a>
+<a href="https://luuvantuan.com/sos/">Mở trang SOS đầy đủ</a>
+<script>
+// Lưu sẵn trang này (sw.js) rồi sang ngay trang SOS chính. Mất mạng thì trang chính mở từ bản đã lưu trên máy.
+(function () {
+  var di = false, sang = function () { if (!di) { di = true; location.replace("https://luuvantuan.com/sos/"); } };
+  if (navigator.serviceWorker) { navigator.serviceWorker.register("/sw.js").then(sang, sang); setTimeout(sang, 1000); } else sang();
+})();
+</script>
+</body>
+</html>
