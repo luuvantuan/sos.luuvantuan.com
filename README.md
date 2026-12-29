@@ -7,3 +7,4 @@ Trang SOS chính thức: một file `index.html`, chạy hết trên máy khách
 - Đổi file trong danh sách `SAN` của `sw.js` thì tăng số `CACHE`.
 - Tự ghim vị trí: MapLibre 5.24.2 để trong `maplibre/`, bản đồ OpenFreeMap (miễn phí, không khoá, phải giữ dòng ghi nguồn), chữ trên bản đồ ưu tiên tiếng Việt. Đã thử và bỏ: tile.openstreetmap.org (có mạng ở Việt Nam chặn), CARTO (đòi khoá), Google Maps (đòi khoá và thẻ trả tiền). Tin gửi đi vẫn là link Google Maps.
 - Tải sẵn bản đồ: nút trong trang lưu một vùng 20 × 20 km vào Cache `sos-bando` trên máy khách; mất mạng thì MapLibre đọc từ đó qua giao thức `ofm://`.
+- 3 số liên hệ khẩn cấp: lưu trong localStorage `sos-cua-toi` trên máy khách. Nhắn từng người, không nhắn gộp (tin nhóm dễ thành MMS, cần mạng).
