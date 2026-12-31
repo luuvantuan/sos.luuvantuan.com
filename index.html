@@ -205,8 +205,13 @@ h2.win-name { margin: 0; font: inherit; }
         }));
         return true;
       };
+      // Chữ sửa ở luuvantuan.com/admin → Sửa chữ → Trang SOS: { chữ gốc: chữ mới }. Nhớ trên máy như số gọi.
+      const chuGoc = [], di = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+      while (di.nextNode()) { const n = di.currentNode, g = n.data.trim(); if (g && !n.parentElement.closest(".goi, svg")) chuGoc.push([n, n.data, g]); }
+      const veChu = (m) => { if (m && typeof m === "object") for (const [n, cu, g] of chuGoc) n.data = typeof m[g] === "string" && m[g].trim() ? cu.replace(g, () => m[g]) : cu; };
+      try { veChu(JSON.parse(localStorage.getItem("sos-chu") || "null")); } catch (e) {}
       try { veSo(JSON.parse(localStorage.getItem("sos-so") || "null")); } catch (e) {}
-      fetch("https://luuvantuan.com/sos.json").then((r) => r.json()).then((d) => { if (veSo(d.so)) localStorage.setItem("sos-so", JSON.stringify(d.so)); }).catch(() => {});
+      fetch("https://luuvantuan.com/sos.json").then((r) => r.json()).then((d) => { if (veSo(d.so)) localStorage.setItem("sos-so", JSON.stringify(d.so)); veChu(d.chu); if (d.chu) localStorage.setItem("sos-chu", JSON.stringify(d.chu)); }).catch(() => {});
       if (navigator.serviceWorker) navigator.serviceWorker.register("/sw.js").catch(() => {});
 
       const f = document.getElementById("sos-tin"), $ = (s) => document.querySelector(".sos " + s), KHOA = "sos-cua-toi", GIU = ["ten", "sdt", "dc"], vt = $(".vt"), kq = $(".kq");
